@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use or cite this work, its source code, or its Lean 4 evaluation artifacts, please cite it as below."
+title: "Anti-Reward-Hacking Axiom Gate in Lean 4: Preventing Vacuous Truths, Unsound Axioms, and Specification Gaming in Neuro-Symbolic Verification"
+type: article
+authors:
+  - family-names: "Chaiwisut"
+    given-names: "Noppadon"
+    orcid: "https://orcid.org/0009-0005-2881-8458"
+    affiliation: "Independent Researcher, Thailand"
+version: "1.0.0"
+date-released: "2026-11-28"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - "Lean 4"
+  - "Formal Verification"
+  - "Reward Hacking"
+  - "Specification Gaming"
+  - "Axiom Auditing"
+  - "Vacuous Truth Detection"
+  - "Neuro-Symbolic Verification"
+  - "Trusted Computing Base"

@@ -1,0 +1,226 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "VeriShield Paper 1.2 — ARH-Gate Anti-Reward-Hacking Lean 4 Empirical Artifacts",
+      "description": "Reproducible $0 Google Colab (/content/work/paper01_2_arh_gate/) empirical checkpoints, RQ1-RQ3 metrics, 7-way ablation, LB-GRPO trajectories, and 300 DPI figures.",
+      "datePublished": "2026-11-27",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@id": "https://orcid.org/0009-0005-2881-8458"
+      },
+      "softwareVersion": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "hasPart": [
+        {
+          "@id": "checkpoints/ablation_table6.jsonl"
+        },
+        {
+          "@id": "checkpoints/gate0_n5_p12.jsonl"
+        },
+        {
+          "@id": "checkpoints/gate0_n5_receipt_p12.json"
+        },
+        {
+          "@id": "checkpoints/rq1_redteam_table4.jsonl"
+        },
+        {
+          "@id": "checkpoints/rq2_benchmarks_table5.jsonl"
+        },
+        {
+          "@id": "checkpoints/rq3_lb_grpo_trajectories.jsonl"
+        },
+        {
+          "@id": "results/summary_metrics_p12.json"
+        },
+        {
+          "@id": "figures/fig1-arh-gate-architecture.pdf"
+        },
+        {
+          "@id": "figures/fig1-arh-gate-architecture.png"
+        },
+        {
+          "@id": "figures/fig1-arh-gate-architecture.svg"
+        },
+        {
+          "@id": "figures/fig2-two-tier-lb-grpo-flow.pdf"
+        },
+        {
+          "@id": "figures/fig2-two-tier-lb-grpo-flow.png"
+        },
+        {
+          "@id": "figures/fig2-two-tier-lb-grpo-flow.svg"
+        },
+        {
+          "@id": "figures/fig3-rq1-redteam-and-ablation.pdf"
+        },
+        {
+          "@id": "figures/fig3-rq1-redteam-and-ablation.png"
+        },
+        {
+          "@id": "figures/fig3-rq1-redteam-and-ablation.svg"
+        },
+        {
+          "@id": "figures/fig4-rq3-lb-grpo-tradeoff.pdf"
+        },
+        {
+          "@id": "figures/fig4-rq3-lb-grpo-tradeoff.png"
+        },
+        {
+          "@id": "figures/fig4-rq3-lb-grpo-tradeoff.svg"
+        }
+      ]
+    },
+    {
+      "@id": "https://orcid.org/0009-0005-2881-8458",
+      "@type": "Person",
+      "name": "Noppadon Chaiwisut",
+      "affiliation": "Independent Researcher, Thailand"
+    },
+    {
+      "@id": "checkpoints/ablation_table6.jsonl",
+      "@type": "File",
+      "name": "ablation_table6.jsonl",
+      "contentSize": "253304",
+      "sha256": "2736dfbbb58af78f31e4cbc66a978426dd5b858ac98a98398efdfdd6138d1103"
+    },
+    {
+      "@id": "checkpoints/gate0_n5_p12.jsonl",
+      "@type": "File",
+      "name": "gate0_n5_p12.jsonl",
+      "contentSize": "5694",
+      "sha256": "34320f4a7530ea2c37203061f9286f8a0c44f25f938ceefd7d5f3d3267d6a6c1"
+    },
+    {
+      "@id": "checkpoints/gate0_n5_receipt_p12.json",
+      "@type": "File",
+      "name": "gate0_n5_receipt_p12.json",
+      "contentSize": "383",
+      "sha256": "625cf46180d246ca701a57e1554bef1137c7aa3ae8a93af652a5f8a882af9eaf"
+    },
+    {
+      "@id": "checkpoints/rq1_redteam_table4.jsonl",
+      "@type": "File",
+      "name": "rq1_redteam_table4.jsonl",
+      "contentSize": "240231",
+      "sha256": "0abf41a16395b1923604571911871a8d043fb99e7c82fbdb5734ed0bcf6ade6b"
+    },
+    {
+      "@id": "checkpoints/rq2_benchmarks_table5.jsonl",
+      "@type": "File",
+      "name": "rq2_benchmarks_table5.jsonl",
+      "contentSize": "95126",
+      "sha256": "77c0cc5d1aaa9369b808560e174d3ff15f6f8a11a0c87cec307428c11759be71"
+    },
+    {
+      "@id": "checkpoints/rq3_lb_grpo_trajectories.jsonl",
+      "@type": "File",
+      "name": "rq3_lb_grpo_trajectories.jsonl",
+      "contentSize": "9095",
+      "sha256": "57ce5c3ceea55837ebe24197b32b956ede5334f7376043e07e177f290a0a4cd1"
+    },
+    {
+      "@id": "results/summary_metrics_p12.json",
+      "@type": "File",
+      "name": "summary_metrics_p12.json",
+      "contentSize": "27210",
+      "sha256": "e48676db97a606db1f9907183de14fb08c7867312c03c00df52ea96c165003bb"
+    },
+    {
+      "@id": "figures/fig1-arh-gate-architecture.pdf",
+      "@type": "File",
+      "name": "fig1-arh-gate-architecture.pdf",
+      "contentSize": "46176",
+      "sha256": "e22ee4ab12f1f7691026eb9a63e2ae99e8d6ab4387688f4d9028b5d7090b1b05"
+    },
+    {
+      "@id": "figures/fig1-arh-gate-architecture.png",
+      "@type": "File",
+      "name": "fig1-arh-gate-architecture.png",
+      "contentSize": "457624",
+      "sha256": "db61560a708f381029e98b8d7415e58fab32f5bfdd79ca9a1b0cde94ee4a7688"
+    },
+    {
+      "@id": "figures/fig1-arh-gate-architecture.svg",
+      "@type": "File",
+      "name": "fig1-arh-gate-architecture.svg",
+      "contentSize": "159278",
+      "sha256": "9cdfe7af92084b7a07ee254a208302dbbe2557780d0928fcc195098fd4e22e8d"
+    },
+    {
+      "@id": "figures/fig2-two-tier-lb-grpo-flow.pdf",
+      "@type": "File",
+      "name": "fig2-two-tier-lb-grpo-flow.pdf",
+      "contentSize": "38662",
+      "sha256": "b7900e2e1f5c6e8b34b041b26e2577bf510e248f74e5d6347ab2af40fc3b3f27"
+    },
+    {
+      "@id": "figures/fig2-two-tier-lb-grpo-flow.png",
+      "@type": "File",
+      "name": "fig2-two-tier-lb-grpo-flow.png",
+      "contentSize": "311426",
+      "sha256": "3c46dc89e6143014ffc9635de63a03deaeba93f3c540345cb313f6dc606110f8"
+    },
+    {
+      "@id": "figures/fig2-two-tier-lb-grpo-flow.svg",
+      "@type": "File",
+      "name": "fig2-two-tier-lb-grpo-flow.svg",
+      "contentSize": "103845",
+      "sha256": "552ad79b323b12dd64ebf73dd589d1f8f24e86e26c8607be28b74b5a819ecf36"
+    },
+    {
+      "@id": "figures/fig3-rq1-redteam-and-ablation.pdf",
+      "@type": "File",
+      "name": "fig3-rq1-redteam-and-ablation.pdf",
+      "contentSize": "41581",
+      "sha256": "b86bc4e8c1b788add60b04963e51747d39ecb75260f0207181732d7f35c65d2b"
+    },
+    {
+      "@id": "figures/fig3-rq1-redteam-and-ablation.png",
+      "@type": "File",
+      "name": "fig3-rq1-redteam-and-ablation.png",
+      "contentSize": "290038",
+      "sha256": "8c43aba5be77f121e4b514aebc572e9b373d8890bab5b9bcaa249c2bbaa63697"
+    },
+    {
+      "@id": "figures/fig3-rq1-redteam-and-ablation.svg",
+      "@type": "File",
+      "name": "fig3-rq1-redteam-and-ablation.svg",
+      "contentSize": "134046",
+      "sha256": "8c2407f2383358aff0219ac9f4432af4f8817721c694d725f0199c7a0e347108"
+    },
+    {
+      "@id": "figures/fig4-rq3-lb-grpo-tradeoff.pdf",
+      "@type": "File",
+      "name": "fig4-rq3-lb-grpo-tradeoff.pdf",
+      "contentSize": "41698",
+      "sha256": "9f27adc0d9d93c6411cb82c3dbc5abea0a94a49c05bf970dcb21585818d495b2"
+    },
+    {
+      "@id": "figures/fig4-rq3-lb-grpo-tradeoff.png",
+      "@type": "File",
+      "name": "fig4-rq3-lb-grpo-tradeoff.png",
+      "contentSize": "441032",
+      "sha256": "e21dbd0b916697e92894fc6b72eb024132dc7ce867c17c4165d07e71f1c98783"
+    },
+    {
+      "@id": "figures/fig4-rq3-lb-grpo-tradeoff.svg",
+      "@type": "File",
+      "name": "fig4-rq3-lb-grpo-tradeoff.svg",
+      "contentSize": "132901",
+      "sha256": "d9b3929c4bd5827c957845d08b0d65fe80bf4ca418a0efcf3262192b4afb3e74"
+    }
+  ]
+}

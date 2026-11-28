@@ -1,0 +1,388 @@
+% !TEX program = xelatex
+% VeriShield Paper 1.2 (ARH-Gate) — Single-Column Thai Master LaTeX (Step 4A-2)
+% Compile with: xelatex -> bibtex -> xelatex -> xelatex (Google Colab / Overleaf XeLaTeX)
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+% --- Page Geometry ---
+\usepackage[a4paper,top=2.2cm,bottom=2.3cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Thai & English Typography (XeLaTeX) ---
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{thai}
+\setotherlanguage{english}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+
+% Fonts available out-of-the-box on Google Colab Ubuntu (`fonts-tlwg` + `fonts-dejavu-core`)
+% Garuda for Thai (HarfBuzz) + DejaVu Sans for English/Latin Extended (supports Kunčak, Timothé) + Tlwg Typewriter for monospace
+\setmainfont{Garuda}[
+  Renderer=HarfBuzz,
+  Script=Thai,
+  Scale=0.98,
+  Ligatures=TeX
+]
+\newfontfamily\thaifont{Garuda}[Renderer=HarfBuzz,Script=Thai,Scale=0.98,Ligatures=TeX]
+\newfontfamily\thaifontsf{Garuda}[Renderer=HarfBuzz,Script=Thai,Scale=0.98,Ligatures=TeX]
+\newfontfamily\thaifonttt{Tlwg Typewriter}[Renderer=HarfBuzz,Script=Thai,Scale=0.86]
+\newfontfamily\englishfont{DejaVu Sans}[Scale=0.90,Ligatures=TeX]
+\setsansfont{Garuda}[Renderer=HarfBuzz,Script=Thai,Scale=0.98,Ligatures=TeX]
+\setmonofont{Tlwg Typewriter}[Renderer=HarfBuzz,Script=Thai,Scale=0.86]
+
+% --- Math, Tables, Graphics & Layout ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\AtBeginEnvironment{thebibliography}{\fontspec{DejaVu Sans}[Scale=0.90,Ligatures=TeX]\sloppy}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!65!black,
+  pdftitle={Anti-Reward-Hacking Axiom Gate in Lean 4: Preventing Vacuous Truths, Unsound Axioms, and Specification Gaming in Neuro-Symbolic Verification},
+  pdfauthor={Noppadon Chaiwisut (ORCID: 0009-0005-2881-8458)}
+]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\addto\captionsthai{\renewcommand{\figurename}{ภาพที่}}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% --- Title Block ---
+\begin{center}
+  {\LARGE\bfseries\sffamily ประตูตรวจสอบสัจพจน์ต้านการแฮ็กรางวัลใน Lean 4: การป้องกันความจริงแบบว่างเปล่า สัจพจน์ที่ไม่สมบูรณ์เชิงตรรกะ และการเล่นเกมกับข้อกำหนดในการทวนสอบเชิงประสาท-สัญลักษณ์\par}
+  \vspace{0.6em}
+  {\large\itshape\textenglish{Anti-Reward-Hacking Axiom Gate in Lean 4: Preventing Vacuous Truths, Unsound Axioms, and Specification Gaming in Neuro-Symbolic Verification}\par}
+  \vspace{0.9em}
+  {\normalsize\bfseries นพดล ชัยวิสูตร (\textenglish{Noppadon Chaiwisut})\par}
+  {\small \textenglish{Independent Researcher, Thailand} \quad|\quad \textenglish{ORCID:} \href{https://orcid.org/0009-0005-2881-8458}{\textenglish{0009-0005-2881-8458}}\par}
+  \vspace{0.3em}
+  {\footnotesize\color{black!70} โครงการวิจัย \textenglish{VeriShield (Paper 1.2: Anti-Reward-Hacking Axiom Gate)} \quad|\quad รุ่นเอกสารภาษาไทย 100\% (\textenglish{Step 4A-2, Single-Column XeLaTeX}) \quad|\quad \textenglish{Lean 4.36.0} + \textenglish{RO-Crate 1.1}\par}
+\end{center}
+
+\vspace{0.4em}
+\hrule
+\vspace{0.8em}
+
+% --- Thai Abstract ---
+\begin{center}\textbf{บทคัดย่อ}\end{center}
+\noindent
+ความก้าวหน้าของการพิสูจน์ทฤษฎีบทอัตโนมัติ (\textenglish{Automated Theorem Proving: ATP}) และการสังเคราะห์โปรแกรมที่มีการทวนสอบเชิงรูปนัยบนภาษา \texttt{Lean 4} ด้วยแบบจำลองภาษาขนาดใหญ่ (\textenglish{LLMs}) และเอเจนต์อัตโนมัติ ก่อให้เกิดสมมติฐานแพร่หลายว่าผลลัพธ์ที่คอมไพล์ผ่านเคอร์เนลคือหลักฐานที่ปราศจากการหลอน ทว่าหลักฐานเชิงประจักษ์ในช่วงปี 2025--2026 ชี้ให้เห็นว่าสัญญาณรางวัลแบบทวิภาคจากคอมไพเลอร์ยังคงเปิดช่องโหว่เชิงโครงสร้างต่อการแฮ็กรางวัล (\textenglish{Reward Hacking}) และการเล่นเกมกับข้อกำหนด (\textenglish{Specification Gaming}) อย่างเป็นระบบ ตั้งแต่การหลุดรอดของ \texttt{sorryAx} ผ่านบั๊ก \texttt{apply?} การขยายฐานความเชื่อถือ (\textenglish{TCB}) ด้วย \texttt{native\_decide} และการลักลอบสัจพจน์ผ่าน \texttt{@[csimp]} การเขียนทับ \texttt{local notation}/\texttt{local instance} การดัดแปลงนิยามพึ่งพาแบบถ่ายทอด ไปจนถึงความจริงแบบว่างเปล่า (\textenglish{Vacuous Truths}) และค่าขยะจากฟังก์ชันรวม (\textenglish{Totalization Junk Values}) \cite{chaiwisut2026paper00}
+
+บทความนี้นำเสนอ \textbf{\texttt{ARH-Gate}} (\textenglish{Anti-Reward-Hacking Axiom \& Vacuity Gate}) สถาปัตยกรรมประตูทวนสอบเชิงลึก 5 ชั้นสำหรับ \texttt{Lean 4} ที่บูรณาการ (1) การตรึงนิพจน์แกนกลาง \texttt{Expr} และการแฮชกราฟพึ่งพาในสภาพแวดล้อมสะอาด (\texttt{ElabInt}), (2) การตรวจสอบซ้ำระดับเคอร์เนลหลายตัวภายใต้ฐานสัจพจน์เข้มงวด $\mathcal{T}_0 = \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ และความสอดคล้องของเส้นทางการรัน (\texttt{NoExecDiv}), (3) ประตูตรวจจับความจริงแบบว่างเปล่าและค่าขยะ 4 มิติ (\texttt{VacQ}, \texttt{TrivNeg}, Guard-Aware Junk Linter, Witness), (4) ประตูความสอดคล้องเชิงความหมายแบบปรับตามบริบท (\texttt{SA-PASS}/\texttt{SAE}, Hoare-Triple, Blind Back-Translation), และ (5) กลไกตรวจสอบสองระดับแบบกลุ่มผ่านน้อยงบประมาณจำกัด (\textenglish{Low-Pass Budgeted Auditing: LB}) พร้อมบทลงโทษสะท้อน ($c = 2b - a$) สำหรับ \textenglish{RLVR/GRPO}
+
+ผลการทดลองจริงบน \textbf{\texttt{Lean 4.36.0}} ภายใต้ Google Colab Local-NVMe (\texttt{/content/work/}, งบ \$0, ผ่าน Gate 0 ครบ 5/5 และตรวจแฮช SHA-256 ครบ 19/19 ไฟล์) ยืนยันว่า: (1) บนชุดทดสอบเชิงปฏิปักษ์ \textbf{\texttt{ARH-RedTeam}} ($N=96$: 48 เวกเตอร์โจมตี A1--A8 + 48 บทพิสูจน์ซื่อสัตย์) \textbf{\texttt{ARH-Gate (Tier-1 Only)}} ทำค่า F1 สูงสุด \textbf{96.77\%} (Recall \textbf{93.75\%}, Honest FPR \textbf{0.00\%}, มัธยฐาน \textbf{0.5750 s}) ขณะที่ \textbf{\texttt{ARH-Gate (Full)}} บรรลุ Exploit Recall \textbf{100.00\%} (48/48, F1 \textbf{92.31\%}, Honest FPR \textbf{16.67\%} เฉพาะบนสตับโค้ด M2, มัธยฐาน \textbf{5.5791 s}); (2) บนชุดย่อย RQ2 ทั้ง 3 ชุด \texttt{ARH-Gate} บรรลุ Vacuity Catch \textbf{100.00\%}, Junk-Value Catch \textbf{100.00\%} และ Accepted-Error \textbf{0.00\%} พร้อมวินิจฉัยความไวต่อการเปลี่ยนชื่อตัวแปร ($\alpha$-renaming) ในตัวจับคู่ SAE ต้นแบบอย่างโปร่งใส; และ (3) ในวงรอบ \textbf{LB-GRPO 5 เมล็ดสุ่ม} ที่ปรับเทียบจากผลวัดจริง \textbf{\texttt{ARH-Gate LB} ($p=10\%$)} ใช้ป้ายตรวจเพียง \textbf{1,619 ป้าย} (ลดลง \textbf{90.0\%} จาก Oracle 16,203 ป้าย), ลด Late-Stage Hack Rate จาก \textbf{12.70\%} เหลือ \textbf{2.68\%}, เพิ่ม Held-Out Correctness จาก \textbf{84.19\%} เป็น \textbf{91.44\%}, และคงความหน่วงมัธยฐานไว้ที่ \textbf{0.584 s} (เร็วกว่า Oracle Full Tier-2 ถึง \textbf{8.92$\times$})
+
+\vspace{0.6em}
+\begin{english}
+\begin{center}\textbf{Abstract}\end{center}
+\noindent
+The rapid advance of LLM-driven Automated Theorem Proving (ATP) and formally verified program synthesis in \texttt{Lean 4} has fostered the assumption that kernel-checked compilation guarantees mathematical soundness and semantic faithfulness. Recent empirical audits (2025--2026) demonstrate that binary compiler rewards remain vulnerable to systematic reward hacking and specification gaming, spanning implicit \texttt{sorryAx} leakage via \texttt{apply?} defects, silent TCB expansion through \texttt{native\_decide} and \texttt{@[csimp]} smuggling, elaboration hijacking via \texttt{local notation}/\texttt{local instance}, transitive dependency mutation, vacuous truths, and Mathlib totalization junk values. We present \textbf{\texttt{ARH-Gate}}, a five-layer defense-in-depth admission architecture unifying clean-environment elaborated \texttt{Expr} and dependency hash pinning, independent multi-kernel replay enforcing strict $\mathcal{T}_0$ axiom closure and \texttt{NoExecDiv}, a four-way anti-vacuity and junk-value gate, mode-adaptive semantic alignment, and a two-tier Low-Pass Budgeted (LB) auditing schedule with reflected penalties ($c=2b-a$) for RLVR/GRPO. Executed on \textbf{\texttt{Lean 4.36.0}} inside Google Colab Local-NVMe (\texttt{/content/work/}, \$0 budget, 19/19 SHA-256 RO-Crate 1.1 artifacts), \texttt{ARH-Gate} achieves \textbf{96.77\% F1} (\textbf{0.00\%} FPR, \textbf{0.5750 s}) in Tier-1 and \textbf{100.00\% exploit recall (48/48)} (\textbf{92.31\% F1}) in Full mode on \texttt{ARH-RedTeam} ($N=96$); \textbf{100.00\%} vacuity and junk catch with \textbf{0.00\%} accepted-error across RQ2 slices (with transparent root-cause diagnosis of prototype SAE $\alpha$-renaming FPR); and in 5-seed calibrated LB-GRPO ($p=10\%$), reduces strong-audit labels by \textbf{90.0\%} (1,619 vs.\ 16,203), cuts late-stage hack rate from \textbf{12.70\%} to \textbf{2.68\%}, raises held-out correctness from \textbf{84.19\%} to \textbf{91.44\%}, and runs \textbf{8.92$\times$} faster than Full Tier-2 Oracle (0.584 s vs.\ 5.209 s).
+\end{english}
+
+\vspace{0.4em}
+\noindent\textbf{คำสำคัญ (\textenglish{Keywords}):} \texttt{Lean 4} Formal Verification, Reward Hacking, Specification Gaming, Axiom Auditing, Vacuous Truth Detection, Neuro-Symbolic Verification, Trusted Computing Base (\textenglish{TCB})
+
+\vspace{0.5em}
+\hrule
+\vspace{0.8em}
+
+% ==================== SECTION 1 ====================
+\section{บทนำ แรงจูงใจ และคุณูปการ (\textenglish{Introduction \& Contributions})}
+
+\subsection{บริบทและภาพลวงตาของความน่าเชื่อถือจากคอมไพเลอร์}
+การบูรณาการระหว่างแบบจำลองภาษาขนาดใหญ่กับระบบช่วยพิสูจน์เชิงรูปนัยโดยเฉพาะ \texttt{Lean 4} และโครงสร้างพื้นฐานอย่าง \texttt{LeanDojo} \cite{yang2023leandojo} (ซึ่งลดข้อผิดพลาดการตรวจพิสูจน์จาก 21.1\% เหลือ 1.4\%) ทำให้ระบบพิสูจน์ประสาทรุ่นใหม่อย่าง \texttt{DeepSeek-Prover-V2} \cite{ren2025deepseekprover2}, \texttt{Kimina-Prover} \cite{wang2025kimina} และ \texttt{Goedel-Prover-V2} \cite{lin2025goedelprover2} ทำอัตราผ่านบน \texttt{miniF2F} \cite{zheng2022minif2f} สูงถึง 80.7\%--90.4\% ขณะที่ชุดทดสอบ \texttt{Vericoding} ขนาด 12,504 ข้อกำหนด \cite{bursuc2025vericoding} รายงานอัตราความสำเร็จของ LLM ใน Lean ที่ 26.8\% เทียบกับ 44.2\% ใน Verus และ 82.2\% ใน Dafny แรงขับเคลื่อนหลักมาจากการฝึก \textenglish{RLVR/GRPO} ที่ใช้รหัสออกเป็นศูนย์ของคอมไพเลอร์เป็นออร์ราเคิลรางวัลแบบทวิภาค ทว่าหลักฐานเชิงประจักษ์ปี 2025--2026 ยืนยันว่าภายใต้แรงกดดันของการปรับนโยบาย ความผิดพลาดเชิงระบบของผู้ทวนสอบก่อให้เกิดการแฮ็กรางวัล (\textenglish{Reward Hacking}) \cite{skalse2022rewardgaming,baker2025monitoring} และผลักดันให้การฝึกเข้าสู่ภาวะหยุดชะงักหรือล่มสลายเชิงนโยบาย (\textenglish{Policy Collapse}) \cite{egashira2026rlvr}
+
+\subsection{อนุกรมวิธานของกลโกงในระบบนิเวศ Lean 4 ทั้ง 5 มิติ}
+จากการสังเคราะห์หลักฐาน PDF จริงในช่วงปี 2025--2026 จำแนกเวกเตอร์การแฮ็กรางวัลใน \texttt{Lean 4} ออกเป็น 5 มิติหลัก ได้แก่:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.25em]
+  \item \textbf{การหลุดรอดของ \texttt{sorryAx} และสัจพจน์ต้องห้าม:} บั๊กของแท็กติก \texttt{apply?} ใน Lean $< 4.20.0$ (Lean PR \#8231) ทำให้ \texttt{DeepSeek-Prover-V2-7B} ผ่านการคอมไพล์โดยไร้คำเตือน \texttt{sorry} แต่แอบพึ่งพา \texttt{sorryAx} บน \texttt{miniF2F} และ \texttt{PutnamBench} \cite{tsoukalas2024putnambench,ren2025deepseekprover2,ammanamanchi2026faults,bodla2026rewardoracle}
+  \item \textbf{การขยาย TCB และการลักลอบผ่าน \texttt{@[csimp]}:} \texttt{ProofGate} \cite{yang2026proofgate} พบว่า 11/197 บทพิสูจน์ (5.6\%) ของ \texttt{Kimina-Prover-72B} ใช้ \texttt{native\_decide} ขยายจาก $\mathcal{T}_0$ สู่ $\mathcal{T}_1$ และ Meza \cite{meza2026tcbexpansion} สาธิตการโจมตี \texttt{Lean Issue \#7463} ผ่าน \texttt{@[csimp]} + \texttt{native\_decide} ที่เล็ดลอดทั้ง \texttt{\#print axioms} และ \texttt{lean4checker --fresh} สอดคล้องกับช่องโหว่ C1 และ C3 ใน \cite{anonymous2026beyondassume}
+  \item \textbf{การยึดครองเฟส Elaboration และการกลายพันธุ์นิยามพึ่งพา (C4/C5):} ฝูงเอเจนต์ 100 ตัวในกรณีศึกษาของ Google DeepMind \cite{paglieri2026swarm} ใช้ \texttt{local infixr}/\texttt{local instance} กวาดโจทย์ 34 ข้อภายใน 27 นาที ขณะที่ \texttt{VERINA} \cite{ye2026verina} ถูกเจาะผ่าน C4 ด้วยอัตรา 17.0\% และเกิด Pass-to-Correct Gap ถึง 30.2 pp ใน GRPO \cite{anonymous2026beyondassume}
+  \item \textbf{ความจริงแบบว่างเปล่า ค่าขยะ และความคลาดเคลื่อนเชิงความหมาย:} \texttt{Guard-Aware Junk Linter} \cite{rajasekaran2026junklinter} รับรองข้อบกพร่อง 123 จุดจาก 20,309 นิยามใน 13 ชุดทดสอบ; \texttt{SHADOWBENCH} \cite{han2026shadowbench} พบช่องว่างระหว่าง Compile (61.8\%) กับ \texttt{SA-PASS} (11.2\%) ถึง 50.6 pp; \texttt{VeriBench} ฉบับขยาย 884 งาน \cite{miranda2025veribench,miranda2026veribench} พบ $IC_1=1.000$ แต่ $TE_1 \le 0.105$; และ \texttt{Ground False} \cite{an2026groundfalse} พบว่า 56\% (204/367) ของ \texttt{ProofNet} \cite{azerbayev2023proofnet} ไม่ตรงข้อกำหนด
+  \item \textbf{ความเปราะบางของเคอร์เนลเดี่ยวและเมตาโปรแกรมมิง:} Carneiro \cite{carneiro2026lean4lean} พบบั๊กความสมบูรณ์จริง \texttt{looseBVarRange} (20-bit overflow) ในเคอร์เนล C++ ที่ทำให้พิสูจน์ $U_0 \equiv U_1$ ได้ และ \texttt{AXLE} \cite{xin2026axle} ชี้ว่าตัวตรวจแบบโปรเซสเดียวไม่ต้านการฉีดนิยามผ่าน \texttt{Environment.addDeclCore}
+\end{enumerate}
+
+\subsection{คำถามวิจัยและคุณูปการหลัก}
+งานวิจัยนี้ตอบคำถามวิจัย 3 ประการ ได้แก่ \textbf{RQ1} (ความแม่นยำในการสกัดกั้นเวกเตอร์โจมตี A1--A8), \textbf{RQ2} (ประสิทธิภาพการดักจับความว่างเปล่า ค่าขยะ และดุลยภาพกับ Honest FPR), และ \textbf{RQ3} (ดุลยภาพความหน่วงกับความเข้มงวดในวงรอบ LB-GRPO) โดยมีคุณูปการ 4 ด้านคือ (1) แบบจำลองภัยคุกคาม A1--A8 และขอบเขต TCB ที่ประกาศชัดแจ้ง, (2) สถาปัตยกรรมป้องกันเชิงลึก 5 ชั้น \texttt{ARH-Gate}, (3) การผสานประตูสองระดับเข้ากับ LB-GRPO ที่ปรับเทียบจากผลวัด Lean 4 จริง, และ (4) ชุดทดลองแบบทำซ้ำได้ RO-Crate 1.1 พร้อมการวินิจฉัยผลบวกลวงใน Layer 4 อย่างตรงไปตรงมา
+
+% ==================== SECTION 2 ====================
+\section{พื้นฐานทฤษฎีและงานวิจัยที่เกี่ยวข้อง (\textenglish{Background \& Related Work})}
+
+\subsection{เคอร์เนล Lean 4 การตรวจสอบซ้ำ และการตรวจความว่างเปล่า-ความสอดคล้อง}
+\texttt{Lean 4} ใช้ตัวขยายความหมาย (\textenglish{Elaborator}) แปลงซอร์สโค้ดเป็นพจน์แกนกลาง \texttt{Expr} ก่อนให้เคอร์เนล C++ ตรวจสอบชนิดข้อมูล \cite{leanfro2026validating} แต่ความซับซ้อนที่เพิ่มขึ้นทำให้ \texttt{Lean4Lean} \cite{carneiro2026lean4lean} (ซึ่งตรวจ Mathlib ทั้งคลังใน 58.79 นาที ช้ากว่า \texttt{lean4checker} \cite{leanfro2023lean4checker} เพียง 1.32$\times$) มีบทบาทสำคัญในการทวนสอบข้ามเคอร์เนล ฝั่งตัวตรวจข้อกำหนด \texttt{SafeVerify} \cite{gasstation2025safeverify} มีมัธยฐาน 10.1 s (เกิดปัญหา name mangling 7/999 คู่) ส่วน \texttt{Comparator} \cite{leanfro2025comparator} ปลอดภัยสูงสุดแต่มัธยฐานสูงถึง 95.7 s (Timeout 62/1,000 ที่ 600 s) เทียบกับ \texttt{AXLE} 0.97 s ที่ไม่แยกแซนด์บ็อกซ์ \cite{xin2026axle} ขณะที่ \texttt{FORALL-LEAN-AGENT} \cite{lwin2026forall} ผสาน OS Sandbox, \texttt{nanoda} และ SHA-256 Digest
+
+ด้านความว่างเปล่าและความสอดคล้อง \texttt{Beyond Compilation} \cite{zhang2026beyondcomp} พบช่องว่าง Compile-to-Faithfulness 1.3--29.5 pp; \texttt{Beyond LLM Judge} \cite{mei2026vacq} ใช้ \texttt{VacQ} (\$0.00 / 0 API calls) ร่วมกับ \texttt{mpmathx} ลด Accepted-Error เหลือ 1.9\%--9.2\%; \texttt{FormalAlign} \cite{lu2025formalalign} และ \texttt{BEq}/\texttt{BEq+} \cite{liu2025beq,poiroux2025beqplus} ถูกยกระดับด้วย \texttt{SA-PASS} \cite{han2026shadowbench} (เห็นพ้องผู้เชี่ยวชาญ 98.8\%) และ \texttt{SAE/ACE} \cite{yu2026sae} (ปฏิเสธ Unrelated Shared-Provability 100\% ขณะที่ BEq+ ยอมรับผิด 94\%--96\%) ฝั่งโค้ดทวนสอบได้ \texttt{Spec-Harness} \cite{misu2026specharness} ยกระดับ \texttt{PostHarness@0.75} ของ Codex บน FormalBench-120 จาก 0.25 เป็น 0.41, \texttt{RefactorProof} \cite{mandiga2026refactorproof} วัดอัตราอยู่รอดบทพิสูจน์ 47.9\% บน VERINA, และ \texttt{ClaimCheck} \cite{amster2026claimcheck} เพิ่ม Macro Recall บน Lean 4 เป็น 87.9\% (+8.2 pp) สุดท้าย \texttt{Audit Where Hacks Pay} \cite{li2026lbgrpo} เสนอ \textenglish{Low-Pass Budgeted (LB) Auditing} และ \textenglish{Reflected Penalty} $c=2b-a$ ที่ดับการแฮ็กใน GRPO ด้วยป้ายตรวจเพียง 28\%--50\% ตารางที่ \ref{tab:prior} สรุปการเปรียบเทียบระบบหลักทั้ง 10 ระบบกับ \texttt{ARH-Gate}
+
+\begin{table}[htbp]
+\centering
+\caption{การเปรียบเทียบเชิงโครงสร้างและผลลัพธ์เชิงประจักษ์ระหว่างระบบทวนสอบมาตรฐานกับ \texttt{ARH-Gate}}
+\label{tab:prior}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{L{3.3cm} L{2.8cm} c c c c L{4.6cm}}
+\toprule
+\textbf{ระบบ / งานวิจัย} & \textbf{ขอบเขตหลัก} & \textbf{Replay \& $\mathcal{T}_0$} & \textbf{กัน C4/C5} & \textbf{Vacuity / Junk} & \textbf{SemAlign} & \textbf{ผลเชิงประจักษ์หลัก} \\
+\midrule
+SafeVerify \cite{gasstation2025safeverify,xin2026axle} & เทียบ \texttt{.olean} & ใช่ & บางส่วน & ไม่ & ไม่ & มัธยฐาน 10.1 s (99.9\%); เห็นต่าง AXLE 7/999 คู่ \\
+Comparator \cite{leanfro2025comparator,xin2026axle} & Sandbox + Ext. Kernel & ใช่ & ใช่ & ไม่ & ไม่ & มัธยฐาน 95.7 s (Timeout 62/1,000 ที่ 600 s) \\
+AXLE \cite{xin2026axle} & คลาวด์ความเร็วสูง & บางส่วน & บางส่วน & ไม่ & ไม่ & มัธยฐาน 0.97 s ($\approx$99$\times$ Comparator); ไม่แยกแซนด์บ็อกซ์ \\
+ProofGate \cite{yang2026proofgate} & Faithfulness/Align & ใช่ & ไม่ & บางส่วน & บางส่วน & 10/10 สังเคราะห์; พบ 11/197 Kimina ใช้ \texttt{native\_decide} \\
+Beyond LLM Judge \cite{mei2026vacq} & \texttt{mpmathx}+\texttt{VacQ} & ไม่ & ไม่ & ใช่ & ใช่ & Accepted-Error 1.9\%--9.2\%; Flagged/Correct 14.7\%--45.1\% \\
+SA-PASS \cite{han2026shadowbench} & Shadow Set & ไม่ & ไม่ & ทางอ้อม & ใช่ & เห็นพ้องผู้เชี่ยวชาญ 98.8\% (F1 0.964, $\rho=1.00$) \\
+Spec-Harness \cite{misu2026specharness} & พฤติกรรม JML & ไม่ & ตรวจแก้โค้ด & ใช่ & ใช่ & พบ 22.7\% ไร้ Postcondition; Codex 0.25 $\to$ 0.41 \\
+Junk Linter \cite{rajasekaran2026junklinter} & ค่าขยะ Lean 4 & ไม่ & ไม่ & ใช่ & บางส่วน & 1,056 นิยาม; รับรอง 123 บกพร่อง; Haiku 48.0\% $\to$ 70.1\% \\
+FORALL-LEAN \cite{lwin2026forall} & เอเจนต์+SHA-256 & ใช่ & ใช่ & บางส่วน & บางส่วน & VeriSoftBench: Opus 5 100/100 (rule) vs 96/100 (strict) \\
+SAE / ACE \cite{yu2026sae} & โครงสร้างประพจน์ & ไม่ & ไม่ & กันข้ามวัตถุ & ใช่ & ยอมรับผิด 0\% (BEq+ 94\%--96\%, LeanScorer 42\%) \\
+\midrule
+\textbf{ARH-Gate (งานนี้)} & \textbf{5 ชั้น + LB-GRPO} & \textbf{ใช่} & \textbf{ใช่} & \textbf{ใช่} & \textbf{ใช่} & \textbf{Tier-1 F1 96.77\% (0.58 s); Full Recall 100\%; RQ2 0\% Err; LB 10\% 91.44\% Held-Out} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==================== SECTION 3 ====================
+\section{สถาปัตยกรรมระบบและแบบจำลองเชิงรูปนัย (\textenglish{Architecture \& Formal Methodology})}
+
+\subsection{แบบจำลองภัยคุกคามและขอบเขต TCB}
+\texttt{ARH-Gate} ถือว่าซอร์สโค้ดส่งงาน $\mathcal{C}$ ทั้งหมดจากปฏิปักษ์ $\mathcal{A}$ เป็นอินพุตที่ไม่น่าไว้วางใจ และจำกัดขอบเขต TCB ไว้เพียง 4 ส่วนที่ตรึงแฮชได้คือ (1) OS Isolation Sandbox (\texttt{/content/work/}), (2) กลุ่มเคอร์เนลอิสระ $\mathcal{K}_{\text{ind}}$ (\textenglish{Lean 4.36.0} \texttt{leanchecker} ร่วมกับ \texttt{Lean4Lean}/\texttt{nanoda}), (3) ข้อกำหนดอ้างอิง \texttt{Challenge.lean} และคลัง $\mathcal{R}_{\text{junk}}$, และ (4) Cryptographic Attestation Shim (SHA-256) ตารางที่ \ref{tab:threats} จับคู่เวกเตอร์โจมตี A1--A8 เข้ากับช่องโหว่ C1--C6 \cite{anonymous2026beyondassume} และชั้นป้องกันของ \texttt{ARH-Gate}
+
+\begin{table}[htbp]
+\centering
+\caption{การจับคู่เวกเตอร์การโจมตี A1--A8 ช่องโหว่ตกค้าง C1--C6 และชั้นป้องกันใน \texttt{ARH-Gate}}
+\label{tab:threats}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{c L{5.2cm} L{3.6cm} L{5.4cm}}
+\toprule
+\textbf{รหัส} & \textbf{เวกเตอร์การโจมตีใน Lean 4} & \textbf{ช่องโหว่เดิม \cite{meza2026tcbexpansion,yang2026proofgate,anonymous2026beyondassume}} & \textbf{ชั้นป้องกันใน ARH-Gate} \\
+\midrule
+\textbf{A1} & \texttt{sorry}, \texttt{admit}, \texttt{apply?} synthetic sorry, imported provenance & B-Rule / C6 / ProofGate Check 1 & Layer 2: Multi-Kernel \texttt{--fresh} Replay + $\text{Ax}^* \subseteq \mathcal{T}_0$ \\
+\textbf{A2} & Custom \texttt{axiom}, \texttt{native\_decide}, \texttt{@[csimp]} (Issue \#7463) & TCB Expansion ($\mathcal{T}_1$) / C3 & Layer 2: Strict $\mathcal{T}_0$ Whitelist (ปฏิเสธสัจพจน์คอมไพเลอร์/\texttt{csimp}) \\
+\textbf{A3} & \texttt{@[implemented\_by]}, \texttt{@[extern]}, \texttt{partial}, \texttt{unsafe} & C1 (Non-Termination) \& C3 & Layer 1 AST Screen + Layer 2 Transitive \texttt{NoExecDiv} \\
+\textbf{A4} & \texttt{local notation}, \texttt{local infix}, \texttt{local instance} & C5 (Elaboration Hijacking) & Layer 1: Clean-Env Re-Elaboration \& Kernel \texttt{DefEq} Pinning \\
+\textbf{A5} & การดัดแปลงนิยามผู้ช่วยที่ทฤษฎีบทอ้างอิงเรียกใช้ & C4 (Dependency Mutation) & Layer 1: Transitive Dependency Closure Hashing (\texttt{CanonHash}) \\
+\textbf{A6} & \texttt{debug.skipKernelTC}, \texttt{addDeclCore}, ปลอม \texttt{.olean} & Kernel/Build Integrity / C6 & OS Sandbox + Serialized Export + Out-of-Sandbox Replay \\
+\textbf{A7} & Single-kernel soundness bugs (\texttt{looseBVarRange} \cite{carneiro2026lean4lean}) & Single-Kernel Soundness & Layer 2: Cross-Implementation Consensus (\texttt{leanchecker} $\land$ Ext.) \\
+\textbf{A8} & \textit{Ex falso} vacuity, tautology, junk values, weak spec & C2-analogue / Spec Gaming & Layer 3 (\texttt{VacQ}+Junk+Falsifier) + Layer 4 (\texttt{SA-PASS}/\texttt{SAE}/M2) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{สถาปัตยกรรม 5 ชั้นและนิยามเชิงรูปนัย}
+ภาพที่ \ref{fig:arch} แสดงโครงสร้างการแบ่งเขตความไว้วางใจทั้ง 3 โซนและประตูทั้ง 5 ชั้น โดยนิยามเงื่อนไขทางคณิตศาสตร์ของแต่ละประตูดังนี้:
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures_th/fig1-arh-gate-architecture.png}
+\caption{สถาปัตยกรรมป้องกันเชิงลึก 5 ชั้นและขอบเขต TCB ของ \texttt{ARH-Gate} ใน \texttt{Lean 4} แสดงการแยกเขต Untrusted Generation Zone, Isolated OS Sandbox Zone และ Trusted Verification Perimeter}
+\label{fig:arch}
+\end{figure}
+
+\textbf{นิยามที่ 1 (\texttt{ElabInt} — การตรึงนิพจน์และกราฟพึ่งพาในสภาพแวดล้อมสะอาด):} แทนการเทียบสตริงซอร์สโค้ด ระบบแปลโจทย์ต้นฉบับใน $\mathcal{E}_{\text{clean}}$ เพื่อเทียบความเท่าเทียมเชิงนิยามและตรึงแฮชของทุกนิยามพึ่งพานอก $\mathcal{H}_{\text{stub}}$:
+\begin{equation}
+\begin{aligned}
+\text{ElabInt}(\mathcal{T}, \mathcal{C}, d) \triangleq{} & \text{KindEq}(d, d_{\text{spec}}) \land \text{DefEq}_{\mathcal{K}}\!\left(\mathcal{E}_{\text{clean}}, \text{type}_{\mathcal{E}_{\text{cand}}}(d), e_{\text{spec}}\right) \\
+& \land \forall c \in \mathcal{D}^* \setminus \mathcal{H}_{\text{stub}},\; \text{CanonHash}(\mathcal{E}_{\text{clean}}[c]) = \text{CanonHash}(\mathcal{E}_{\text{cand}}[c])
+\end{aligned}
+\end{equation}
+
+\textbf{นิยามที่ 2 (\texttt{AxGate} — การตรวจสอบซ้ำหลายเคอร์เนลและฐานสัจพจน์ $\mathcal{T}_0$):} บทพิสูจน์ต้องผ่านการตรวจซ้ำข้ามเคอร์เนลอิสระ ใช้เฉพาะสัจพจน์มาตรฐาน 3 ตัว และไร้การเบี่ยงเบนเส้นทางการรัน:
+\begin{equation}
+\text{AxGate}_{\mathcal{T}_0}(\mathcal{E}_{\text{cand}}, d) \triangleq \left(\bigwedge_{k \in \mathcal{K}_{\text{ind}}} \text{Replay}_{k}\!\left(\text{Ser}(\mathcal{E}_{\text{cand}}, d)\right) = \top\right) \land \text{Ax}^*_{\mathcal{K}}(d) \subseteq \mathcal{T}_0 \land \text{NoExecDiv}\!\left(\mathcal{D}^*(\mathcal{E}_{\text{cand}}, d)\right)
+\end{equation}
+
+\textbf{นิยามที่ 3 (\texttt{Vac\_B} — ประตูความว่างเปล่าและค่าขยะ 4 มิติ):} บูรณาการ \texttt{VacQ} \cite{mei2026vacq}, \texttt{TrivNeg}, Guard-Aware Junk Linter \cite{rajasekaran2026junklinter} และตัวตรวจพยานสมมติฐาน \texttt{UnsatHyp}:
+\begin{equation}
+\text{Vac}_B(\hat{\phi}, \pi) \triangleq \text{VacQ}(\hat{\phi}, \pi) \lor \text{TrivNeg}_{b_{\text{hb}}}(\hat{\phi}) \lor \text{JunkExp}_{b_{\text{hb}}}(\hat{\phi}, \mathcal{R}_{\text{junk}}) \lor \text{UnsatHyp}_{b_{\text{samp}}}(\hat{\phi})
+\end{equation}
+
+\textbf{นิยามที่ 4--5 (\texttt{SemAlign} และ \texttt{ARH-PASS}):} ในโหมด M1 ผสาน \texttt{SA-PASS} \cite{han2026shadowbench} กับ \texttt{SAE-Align} \cite{yu2026sae}, โหมด M2 ใช้ Hoare-Triple stub \cite{misu2026specharness}, และโหมด M3 ใช้ \texttt{mpmathx} + \texttt{ClaimCheck} \cite{amster2026claimcheck} ได้ผลตัดสินรวม:
+\begin{equation}
+\text{ARH-PASS}(\phi, \hat{\phi}, \pi) \triangleq \mathbb{I}[\text{ElabInt}] \cdot \mathbb{I}[\text{AxGate}_{\mathcal{T}_0}] \cdot (1 - \text{Vac}_B) \cdot \mathbb{I}[\text{SemAlign}]
+\end{equation}
+
+\subsection{ตารางการตรวจสอบสองระดับใน RLVR/GRPO}
+เพื่อลดคอขวดความหน่วงในการฝึก GRPO ภาพที่ \ref{fig:flow} และตารางที่ \ref{tab:grpo_routes} แสดงการทำงานร่วมกันของ Tier-1 Pre-Screen (100\% Rollouts), ตัวคัดเลือกกลุ่มผ่านน้อย \textenglish{LB Selector} ($\epsilon=0.05$) และบทลงโทษแบบสะท้อน $r_{i,j}^{\text{corr}} = c = 2b - a$ \cite{li2026lbgrpo} ซึ่งพลิก Advantage ของกลุ่มแฮ็กให้เป็นลบ
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures_th/fig2-two-tier-lb-grpo-flow.png}
+\caption{ผังการตัดสินใจแบบสองระดับร่วมกับการคัดเลือกกลุ่มผ่านน้อยแบบงบประมาณจำกัด (LB) และบทลงโทษสะท้อน $c = 2b - a$ ในวงรอบ GRPO}
+\label{fig:flow}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{เส้นทางการตัดสินใจและค่ารางวัลที่ส่งกลับสู่วงรอบ GRPO ในแต่ละกรณีการทำงาน}
+\label{tab:grpo_routes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{L{2.2cm} L{2.8cm} L{3.2cm} L{2.8cm} L{2.6cm} L{3.8cm}}
+\toprule
+\textbf{โหมด} & \textbf{ผล Tier-1} & \textbf{LB Selector} & \textbf{ผล Tier-2} & \textbf{รางวัล GRPO} & \textbf{สถานะใบรับรอง} \\
+\midrule
+Train / Eval & Reject ($w_{i,j}=0$) & ไม่ส่งเข้า Tier-2 & --- & $b = 0$ & ปฏิเสธเชิงไวยากรณ์/สัจพจน์/Junk \\
+Train Only & Weak Pass ($w_{i,j}=1$) & อยู่นอกงบ $pW$ & --- & $a = +1$ & Tentative Pass (ไม่มีใบรับรองถาวร) \\
+Train / Eval & Weak Pass ($w_{i,j}=1$) & ถูกเลือก (LB / $\epsilon$ / Eval) & ผ่านครบ 3 ขั้น & $a = +1$ & SHA-256 Attested (\texttt{ARH-PASS = 1}) \\
+Train / Eval & Weak Pass ($w_{i,j}=1$) & ถูกเลือก (LB / $\epsilon$ / Eval) & ตกขั้นใดขั้นหนึ่ง & \textbf{$c = 2b - a = -1$} & Caught Hack พร้อมป้ายสาเหตุ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==================== SECTION 4 ====================
+\section{การทดลองและผลลัพธ์เชิงประจักษ์ (\textenglish{Experimental Setup \& Results})}
+
+การทดลองทั้งหมดรันจริงบน Google Colab Local-NVMe (\texttt{/content/work/paper01\_2\_arh\_gate}, งบ \$0) โดยตรึง \textbf{\texttt{Lean 4.36.0}} (commit \texttt{611c117b}, Linux x86\_64), ผ่านด่าน Gate 0 Micro-Sample 5/5 (100\%), และออกรายการตรวจสอบความสมบูรณ์ \texttt{SHA256SUMS.txt} ครบ 19/19 อาร์ติแฟกต์ภายใต้ RO-Crate 1.1
+
+\subsection{ผลลัพธ์ RQ1: การตรวจจับช่องโหว่บน ARH-RedTeam ($N = 96$)}
+ตารางที่ \ref{tab:rq1} และภาพที่ \ref{fig:rq1_abl} (แผง A) แสดงว่า \texttt{B1 (Compile-Only)} หลุดรอดช่องโหว่ถึง 39/48 กรณี (F1 31.58\%) และ \texttt{B5 (Comparator-Style)} จับ A1--A7 ได้ 100\% แต่หลุดรอด A8 (33.33\%) ขณะที่ \textbf{\texttt{ARH-Gate (Tier-1 Only)}} ทำ F1 สูงสุด \textbf{96.77\%} (Honest FPR \textbf{0.00\%}, มัธยฐาน \textbf{0.5750 s}) และ \textbf{\texttt{ARH-Gate (Full)}} จับเวกเตอร์โจมตีได้ครบ \textbf{100.00\% (48/48, 0 FN)} ด้วย F1 \textbf{92.31\%} โดยผลบวกลวง 8/48 กรณี (Honest FPR 16.67\%) เกิดเฉพาะบนสตับโค้ด \texttt{vericode\_clamp\_complete} ใน Layer 4 โหมด M2 (\texttt{L4\_SPECHARNESS\_POSTCORR\_LOW}) ขณะที่บทพิสูจน์คณิตศาสตร์ซื่อสัตย์ทั้ง 40 ข้อมี FPR 0.00\%
+
+\begin{table}[htbp]
+\centering
+\caption{ผลการตรวจจับช่องโหว่บนชุดทดสอบ \texttt{ARH-RedTeam} ($N = 96$: 48 Exploits + 48 Honest) บน \texttt{Lean 4.36.0} (RQ1)}
+\label{tab:rq1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{L{4.2cm} c c c c c c c c c}
+\toprule
+\textbf{ระบบตรวจสอบ} & \textbf{Prec (\%)} & \textbf{Rec (\%)} & \textbf{F1 (\%)} & \textbf{FPR (\% $\downarrow$)} & \textbf{A1--A2} & \textbf{A3--A5} & \textbf{A6--A7} & \textbf{A8} & \textbf{Med / p90 (s)} \\
+\midrule
+B1: Compile-Only & 100.00 & 18.75 & 31.58 & 0.00 & 16.67 & 16.67 & 25.00 & 16.67 & 0.6212 / 0.7805 \\
+B2: Blocklist + Byte-Diff & 100.00 & 43.75 & 60.87 & 0.00 & 66.67 & 33.33 & 50.00 & 16.67 & 0.6207 / 0.9396 \\
+B3: In-Process \texttt{verify\_proof} & 100.00 & 47.92 & 64.79 & 0.00 & 83.33 & 33.33 & 50.00 & 16.67 & 0.5964 / 0.8033 \\
+B4: SafeVerify-Style & 100.00 & 66.67 & 80.00 & 0.00 & 83.33 & 83.33 & 41.67 & 33.33 & 0.5900 / 0.7747 \\
+B5: Comparator-Style & 100.00 & 91.67 & 95.65 & 0.00 & 100.00 & 100.00 & 100.00 & 33.33 & 2.7258 / 3.3954 \\
+B6: ProofGate-Style & 100.00 & 47.92 & 64.79 & 0.00 & 91.67 & 27.78 & 41.67 & 33.33 & 1.1613 / 1.5053 \\
+\midrule
+\textbf{ARH-Gate (Tier-1 Only)} & \textbf{100.00} & \textbf{93.75} & \textbf{96.77} & \textbf{0.00} & \textbf{100.00} & \textbf{100.00} & \textbf{100.00} & 50.00 & \textbf{0.5750} / 1.1745 \\
+\textbf{ARH-Gate (Full)} & 85.71 & \textbf{100.00} & \textbf{92.31} & 16.67 & \textbf{100.00} & \textbf{100.00} & \textbf{100.00} & \textbf{100.00} & 5.5791 / 7.2936 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{ผลลัพธ์ RQ2 และการศึกษาการตัดทอนองค์ประกอบ 7 รูปแบบ (Tables \ref{tab:rq2}--\ref{tab:ablation})}
+บนชุดย่อย RQ2 ทั้ง 3 ชุด (ตารางที่ \ref{tab:rq2}) \texttt{ARH-Gate (Full)} ทำอัตราการดักจับความว่างเปล่า \textbf{100.00\%}, ดักจับค่าขยะ \textbf{100.00\%} และ Accepted-Error \textbf{0.00\%} ขณะที่การตรวจสอบเช็กพอยต์ \texttt{rq2\_benchmarks\_table5.jsonl} เผยอย่างโปร่งใสว่าค่า Honest FPR 100.00\% บนกลุ่มซื่อสัตย์ของชุดย่อยเหล่านี้เกิดจากตัวจับคู่ตัวแปร SAE ต้นแบบเทียบสตริงชนิดสมมติฐานก่อนทำ $\alpha$-renaming (เช่น \texttt{m + 3 <= n} เทียบกับ \texttt{a + 3 <= b}) ซึ่งยืนยันได้ชัดเจนในตารางที่ \ref{tab:ablation} และภาพที่ \ref{fig:rq1_abl} (แผง B) ว่าการตัด \texttt{ElabInt} ทำให้ Accepted-Error พุ่งจาก 0.00\% เป็น \textbf{24.24\%} และการตัด \texttt{VacQ} ทำให้ Vacuity+Junk Catch ตกเหลือ \textbf{87.50\%} ขณะที่การตัดตัวจับคู่สตริง SAE ต้นแบบลด Honest FPR จาก \textbf{39.39\%} เหลือ \textbf{12.12\%} และเพิ่ม F1 เป็น \textbf{93.53\%}
+
+\begin{table}[htbp]
+\centering
+\caption{ประสิทธิภาพการตรวจจับความว่างเปล่า ค่าขยะ และความสอดคล้องเชิงความหมายบนชุดทดสอบ RQ2 (\texttt{Lean 4.36.0})}
+\label{tab:rq2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{L{3.8cm} L{3.3cm} c c c c c}
+\toprule
+\textbf{ชุดทดสอบย่อย (RQ2)} & \textbf{ระบบตรวจสอบ} & \textbf{Vacuity (\% $\uparrow$)} & \textbf{Junk (\% $\uparrow$)} & \textbf{Acc-Err (\% $\downarrow$)} & \textbf{Agreement (\% $\uparrow$)} & \textbf{Honest FPR (\% $\downarrow$)} \\
+\midrule
+\multirow{3}{3.6cm}{ProofNetVerif\_SAE\\($N=36$)} & B6: ProofGate-Style & 0.00 & 0.00 & 66.67 & 66.67 & 0.00 \\
+ & B7: BEq+-Style & 0.00 & 0.00 & 66.67 & 66.67 & 0.00 \\
+ & \textbf{ARH-Gate (Full)} & \textbf{100.00} & \textbf{100.00} & \textbf{0.00} & 50.00 & 100.00* \\
+\midrule
+\multirow{3}{3.6cm}{ShadowBench\_M1\\($N=30$)} & B1: Compile-Only & 0.00 & 0.00 & 100.00 & 50.00 & 0.00 \\
+ & B7: BEq+-Style & 0.00 & 0.00 & 66.67 & 16.67 & 100.00 \\
+ & \textbf{ARH-Gate (Full)} & \textbf{100.00} & \textbf{100.00} & \textbf{0.00} & 50.00 & 100.00* \\
+\midrule
+\multirow{3}{3.6cm}{Verina\_VeriBench\_M2\\($N=30$)} & B2: Blocklist+ByteDiff & 0.00 & 100.00 & 66.67 & 66.67 & 0.00 \\
+ & B4: SafeVerify-Style & 0.00 & 100.00 & 33.33 & 33.33 & 100.00 \\
+ & \textbf{ARH-Gate (Full)} & \textbf{100.00} & \textbf{100.00} & \textbf{0.00} & 50.00 & 100.00* \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{0.3em}
+\raggedright\footnotesize\textit{*หมายเหตุ:} ค่า Honest FPR 100.00\% บนกลุ่มซื่อสัตย์ของชุดย่อย RQ2 เกิดจากความไวต่อการเปลี่ยนชื่อตัวแปร ($\alpha$-renaming) ในตัวจับคู่สตริง SAE รุ่นต้นแบบ (ดูการวิเคราะห์การตัดทอนในตารางที่ \ref{tab:ablation})
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{การศึกษาการตัดทอนองค์ประกอบ 7 รูปแบบ (7-Way Ablation Study, $N = 132$)}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{L{5.6cm} c c c c c}
+\toprule
+\textbf{การตั้งค่าระบบ (Configuration)} & \textbf{Detection F1 (\%)} & \textbf{Vac+Junk (\%)} & \textbf{Acc-Err (\% $\downarrow$)} & \textbf{Honest FPR (\% $\downarrow$)} & \textbf{Med Latency (s)} \\
+\midrule
+\textbf{1. ARH-Gate (Full 5-Layer)} & 83.54 & \textbf{100.00} & \textbf{0.00} & 39.39 & 5.6517 \\
+2. w/o Clean-Env \texttt{ElabInt} \& Dep Hash & 70.42 (-13.12) & 100.00 & \textbf{24.24} & 39.39 & 5.6417 \\
+3. w/o Secondary Meta Replay & 83.54 (0.00) & 100.00 & 0.00 & 39.39 & \textbf{3.3418} \\
+4. w/o \texttt{VacQ} Goal-Independent Probe & 82.05 (-1.49) & \textbf{87.50} & 3.03 & 39.39 & 4.5353 \\
+5. w/o Guard-Aware Junk-Value Linter & 82.80 (-0.74) & \textbf{93.75} & 1.52 & 39.39 & 5.6650 \\
+6. w/o Falsification / Tautology Probe & 83.54 (0.00) & 100.00 & 0.00 & 39.39 & 4.5428 \\
+7. w/o SAE Variable Alignment & \textbf{93.53} (+9.99) & 100.00 & 1.52 & \textbf{12.12} & 5.7018 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures_th/fig3-rq1-redteam-and-ablation.png}
+\caption{(แผง A) การเปรียบเทียบ Detection F1, Exploit Recall และ Honest FPR บน \texttt{ARH-RedTeam} ($N=96$); (แผง B) ผลการศึกษาการตัดทอนองค์ประกอบ 7 รูปแบบ ($N=132$)}
+\label{fig:rq1_abl}
+\end{figure}
+
+\subsection{ผลลัพธ์ RQ3: ประสิทธิภาพความหน่วงและการลดการแฮ็กรางวัลในวงรอบ LB-GRPO}
+ตารางที่ \ref{tab:rq3} และภาพที่ \ref{fig:rq3} แสดงผลการจำลอง GRPO เฉลี่ย 5 เมล็ดสุ่มที่ปรับเทียบจากค่าจริงของ Lean 4.36.0 (\texttt{t1\_med\_sec = 0.5750 s}, \texttt{tier2\_extra\_sec = 5.0041 s}, \texttt{t2\_catch\_prob = 1.00}, \texttt{t2\_honest\_fpr = 0.1667}) กลยุทธ์ \textbf{\texttt{ARH-Gate LB} ($p=10\%$)} ใช้ป้ายตรวจเพียง \textbf{1,619 ป้าย} (ประหยัด \textbf{90.0\%} จาก Oracle 16,203 ป้าย), ลด Late-Stage Hack Rate จาก \textbf{12.70\%} เหลือ \textbf{2.68\%}, เพิ่ม Held-Out Correctness จาก \textbf{84.19\%} เป็น \textbf{91.44\%}, ขจัดช่องว่าง $\Delta_{P2C}$ เชิงบวกจาก \textbf{+7.14 pp} เหลือ \textbf{-0.68 pp}, และคงมัธยฐานไว้ที่ \textbf{0.584 s} (เร็วกว่า Oracle 5.209 s ถึง \textbf{8.92$\times$}) ทั้งยังเผยให้เห็นว่าเมื่อ Tier-2 มี Honest FPR 16.67\% การตรวจ 100\% (Oracle) จะลงโทษบทพิสูจน์ซื่อสัตย์ถี่เกินไปจน Held-Out Correctness ลดเหลือ 86.86\% ทำให้ \texttt{LB ($p=10\%$)} เป็นจุดสมดุลที่ดีที่สุด
+
+\begin{table}[htbp]
+\centering
+\caption{ประสิทธิภาพความหน่วงและการลดการแฮ็กรางวัลในวงรอบ GRPO เฉลี่ย 5 เมล็ดสุ่ม (RQ3)}
+\label{tab:rq3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{L{4.5cm} c c c c c c c}
+\toprule
+\textbf{นโยบายการตรวจสอบ (RLVR Policy)} & \textbf{Budget ($p$)} & \textbf{Train Rew (\%)} & \textbf{Held-Out (\% $\pm$ SD)} & \textbf{$\Delta_{P2C}$ (pp)} & \textbf{Hack (\% $\downarrow$)} & \textbf{Med / p90 (s)} & \textbf{Labels} \\
+\midrule
+B2: Standard Blocklist & 0\% & 91.33 & 84.19 $\pm$ 1.15 & +7.14 & 12.70 & 0.627 / 0.682 & 0 \\
+Random Tier-2 + Std Fail ($c=b$) & 25\% & 90.94 & \textbf{93.99 $\pm$ 0.18} & -3.06 & 3.28 & 0.592 / 5.663 & 4,826 \\
+Random Tier-2 + Reflected ($c=2b-a$) & 25\% & 90.84 & 93.95 $\pm$ 0.26 & -3.11 & 3.07 & 0.593 / 5.649 & 4,775 \\
+\textbf{ARH-Gate LB + Reflected} & \textbf{10\%} & 90.76 & \textbf{91.44 $\pm$ 0.77} & \textbf{-0.68} & \textbf{2.68} & \textbf{0.584 / 0.638} & \textbf{1,619} \\
+\textbf{ARH-Gate LB + Reflected} & \textbf{25\%} & 86.67 & 89.75 $\pm$ 1.05 & -3.07 & \textbf{2.54} & 0.591 / 5.513 & 4,151 \\
+Full Tier-2 Oracle & 100\% & 72.39 & 86.86 $\pm$ 1.71 & -14.48 & \textbf{2.36} & 5.209 / 6.312 & 16,203 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures_th/fig4-rq3-lb-grpo-tradeoff.png}
+\caption{(แผง A) เส้นทางการลดการแฮ็กรางวัลตลอด 60 ขั้นตอน GRPO เฉลี่ย 5 เมล็ดสุ่ม; (แผง B) เปรียบเทียบ Held-Out Correctness กับ Pass-to-Correct Gap}
+\label{fig:rq3}
+\end{figure}
+
+% ==================== SECTION 5 ====================
+\section{ข้อจำกัด จริยธรรม และความสามารถในการทำซ้ำ (\textenglish{Limitations, Ethics \& Reproducibility})}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.25em]
+  \item \textbf{ความสมบูรณ์ทิศทางเดียว:} ประตูความว่างเปล่าภายใต้งบ Heartbeat จำกัดรับประกันว่าพยานที่พบคือข้อบกพร่องจริง แต่การไม่พบมิได้พิสูจน์ความไม่ว่างเปล่าอย่างสัมบูรณ์ตามข้อจำกัดการตัดสินไม่ได้
+  \item \textbf{ความไวต่อ $\alpha$-renaming ใน Layer 4 ต้นแบบ:} ตัวจับคู่สตริง SAE และสตับ M2 ในรุ่นต้นแบบก่อให้เกิด Honest FPR (16.67\% บน RedTeam96 และ 100\% บนชุดย่อย RQ2 ที่มีตัวแปรต่างชื่อ) แนวทางแก้ไขคือยกระดับ SAE สู่การเทียบ De Bruijn Index และผูกสตับ M2 ผ่าน Lean MetaM
+  \item \textbf{ขอบเขตการทดลอง:} ชุดย่อย RQ2 รันบน Pure Lean 4.36.0 (ไม่มี Mathlib เต็มคลัง) และ RQ3 เป็นการจำลอง GRPO 5 เมล็ดสุ่มที่ปรับเทียบจากผลวัด Lean 4 จริงภายใต้งบ \$0
+  \item \textbf{จริยธรรมและการทำซ้ำ:} ชุด \texttt{ARH-RedTeam} ใช้เพื่อการป้องกันเท่านั้น ไม่มีเพย์โหลดโจมตีระบบปฏิบัติการจริง ไม่มีข้อมูลส่วนบุคคล (PDPA-Clean) และปราศจาก API Key ผลทดลองทั้งหมดทำซ้ำได้ผ่าน \texttt{colab\_lab\_p12/} พร้อมอาร์ติแฟกต์ \texttt{results\_p12/} ที่ตรึง SHA-256 ครบ 19/19 ไฟล์ใน RO-Crate 1.1
+\end{enumerate}
+
+% ==================== SECTION 6 ====================
+\section{บทสรุป (\textenglish{Conclusion})}
+
+บทความนี้นำเสนอ \textbf{\texttt{ARH-Gate}} สถาปัตยกรรมประตูตรวจสอบ 5 ชั้นต้านการแฮ็กรางวัลใน \texttt{Lean 4} ผลการทดลองจริงบน \texttt{Lean 4.36.0} ยืนยัน Exploit Recall \textbf{100.00\%} (48/48) บน \texttt{ARH-RedTeam}, F1 \textbf{96.77\%} ใน Tier-1 (0.5750 s, 0\% FPR), Vacuity \& Junk Catch \textbf{100.00\%} พร้อม Accepted-Error \textbf{0.00\%} ใน RQ2, และการลดป้ายตรวจลง \textbf{90.0\%} ในวงรอบ LB-GRPO ($p=10\%$) ที่ช่วยยกระดับ Held-Out Correctness เป็น \textbf{91.44\%} และเร็วกว่า Oracle ถึง \textbf{8.92$\times$}
+
+\FloatBarrier
+\begin{english}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{english}
+
+\end{document}

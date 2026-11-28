@@ -1,0 +1,9 @@
+{
+  "gate0_passed": true,
+  "timestamp_utc": "2026-11-27T17:07:49.614189+00:00",
+  "work_dir": "/content/work/paper01_2_arh_gate",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "n_tested": 5,
+  "n_correct": 5,
+  "checkpoint_jsonl": "/content/work/paper01_2_arh_gate/checkpoints/gate0_n5_p12.jsonl"
+}
