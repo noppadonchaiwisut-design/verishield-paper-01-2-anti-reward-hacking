@@ -9,9 +9,7 @@ authors:
     affiliation: "Independent Researcher, Thailand"
 version: "1.0.0"
 date-released: "2026-11-28"
-license:
-  - CC-BY-4.0
-  - MIT
+license: CC-BY-4.0
 keywords:
   - "Lean 4"
   - "Formal Verification"
